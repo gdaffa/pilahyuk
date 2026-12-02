@@ -42,12 +42,6 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a
-          href="#coba"
-          className={`${buttonClass} hidden bg-[#4b5320] text-white md:inline-flex`}
-        >
-          Coba Sekarang <Icon name="arrow" className="!h-4 !w-4" />
-        </a>
         <button
           aria-label="Buka navigasi"
           aria-expanded={menuOpen}

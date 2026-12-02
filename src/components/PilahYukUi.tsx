@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export const buttonClass =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-extrabold transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B7A3A] focus-visible:ring-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex p-2.5 items-center justify-center gap-2 rounded-lg px-4 font-semibold transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B7A3A] focus-visible:ring-offset-4 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Icon({
   name,

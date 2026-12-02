@@ -69,14 +69,14 @@ export function SiteHeader() {
           ))}
         </nav>
       )}
-      <div className="border-t border-[#4b5320]/10 bg-[#edf0e3] px-6 py-3">
+      <div className="border-t border-[#4b5320]/10 bg-[#edf0e3] px-4 py-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 lg:px-8">
-          <div aria-live="polite" className="flex items-center gap-2 text-sm">
+          <div aria-live="polite" className="flex items-center gap-2 text-xs md:text-sm">
             <Icon name="leaf" className="!h-5 !w-5" />
             <strong>{points.total.toLocaleString("id-ID")} poin</strong>
             <span>· {level.name}</span>
           </div>
-          <div className="w-full max-w-xs">
+          <div className="w-full md:max-w-xs">
             <div className="mb-1 flex justify-between gap-2 text-xs">
               <span>
                 {nextLevel

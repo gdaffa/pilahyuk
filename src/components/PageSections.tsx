@@ -17,16 +17,17 @@ export function SiteHeader() {
     usePilahYukContext();
   return (
     <header className="relative z-20 border-b border-[#4b5320]/15 bg-[#faf8f0]">
-      <div className="mx-auto flex min-h-24 max-w-6xl items-center justify-between gap-6 px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 p-2 lg:px-8">
         <a
           href="#"
-          className="flex min-h-11 items-center gap-2 font-serif text-[29px] font-bold tracking-tight"
+          className="flex h-full items-center gap-2 font-serif text-xl font-bold tracking-tight"
           aria-label="Pilah Yuk, beranda"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e6ead8]">
+          <div className="grid place-items-center aspect-square h-[88%] rounded-full bg-[#e6ead8]">
             <Icon name="leaf" />
-          </span>
-          Pilah Yuk<span className="-ml-2 text-[#829354]">.</span>
+          </div>
+          <span className="">Pilah Yuk</span>
+          <span className="-ml-2 text-[#829354]">.</span>
         </a>
         <nav
           aria-label="Navigasi utama"

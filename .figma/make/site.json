@@ -1,0 +1,11 @@
+{
+  "title": "Pilah-Yuk bersama PIPI",
+  "description": "Bantu masyarakat, pelajar, dan mahasiswa mengenali jenis sampah dari foto serta mendapat panduan praktis untuk memilah dan membuangnya dengan benar.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -24,7 +24,7 @@ export function ClassifierSection() {
   const [dragging, setDragging] = useState(false);
 
   return (
-    <section id="coba" className="scroll-mt-6 bg-[#edf0e3] px-6 py-16">
+    <section id="coba" className="scroll-mt-6 bg-[#edf0e3] px-4 py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="GILIRAN KAMU SEKARANG"

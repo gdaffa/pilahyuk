@@ -232,7 +232,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="cara-kerja"
-      className="mx-auto max-w-6xl scroll-mt-8 px-4 py-16 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-0 px-4 py-16 lg:px-8"
     >
       <SectionHeading
         eyebrow="NGGAK RIBET, KOK!"
@@ -270,7 +270,7 @@ export function WasteTypesSection() {
   return (
     <section
       id="jenis"
-      className="mx-auto max-w-6xl scroll-mt-6 px-4 py-16 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-0 px-4 py-16 lg:px-8"
     >
       <SectionHeading
         eyebrow="KENALAN DULU, YUK"
@@ -337,7 +337,7 @@ export function FactsSection() {
   return (
     <section
       id="fakta"
-      className="scroll-mt-6 bg-[#4b5320] px-4 py-14 text-[#fff9e8]"
+      className="scroll-mt-0 bg-[#4b5320] px-4 py-14 text-[#fff9e8]"
     >
       <div className="mx-auto grid max-w-6xl gap-9 lg:grid-cols-[.95fr_1fr_1fr] lg:items-center lg:px-8">
         <div>
@@ -446,7 +446,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-6 border-t border-[#dedfd0] bg-[#f3eedc]/60 px-4 py-16"
+      className="scroll-mt-0 border-t border-[#dedfd0] bg-[#f3eedc]/60 px-4 py-16"
     >
       <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[.8fr_1.2fr]">
         <div>

@@ -55,12 +55,12 @@ export function SiteHeader() {
       {menuOpen && (
         <nav
           aria-label="Navigasi seluler"
-          className="grid border-t border-[#4b5320]/15 px-6 pb-4 lg:hidden"
+          className="grid border-t border-[#4b5320]/15 lg:hidden"
         >
           {navigation.map(([label, id]) => (
             <a
               key={id}
-              className="flex min-h-11 items-center text-sm font-bold"
+              className="flex px-4 py-3 items-center text-sm font-bold"
               href={`#${id}`}
               onClick={() => setMenuOpen(false)}
             >

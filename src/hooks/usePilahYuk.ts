@@ -7,6 +7,7 @@ import {
   type ModelState,
   type Scores,
 } from "../domain/pilahYuk";
+import { useGame } from "./useGame";
 import { usePoints } from "./usePoints";
 
 export function usePilahYuk() {
@@ -92,7 +93,8 @@ export function usePilahYuk() {
     : [];
   const winner = ranked[0];
   const confidence = scores && winner ? scores[winner.key] : 0;
-  const pointsState = usePoints(file, confidence);
+  const { game, recordClaim } = useGame();
+  const pointsState = usePoints(file, confidence, winner?.key, recordClaim);
 
   return {
     file,
@@ -109,6 +111,7 @@ export function usePilahYuk() {
     modal,
     setModal,
     ...pointsState,
+    game,
     chooseFile,
     classify,
     inputRef,

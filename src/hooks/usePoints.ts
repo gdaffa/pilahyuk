@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { emptyOutcome, type ClaimOutcome } from "../domain/game";
 import {
   emptyPoints,
   levels,
@@ -6,9 +7,16 @@ import {
   POINTS_KEY,
   readPoints,
   type PointRecord,
+  type WasteKind,
 } from "../domain/pilahYuk";
 
-export function usePoints(file: File | null, confidence: number) {
+export function usePoints(
+  file: File | null,
+  confidence: number,
+  kind?: WasteKind,
+  onClaimed?: (kind: WasteKind) => ClaimOutcome,
+) {
+  const [reward, setReward] = useState<ClaimOutcome>(emptyOutcome);
   const [points, setPoints] = useState<PointRecord>(emptyPoints);
   const pointsRef = useRef(points);
   const storageUsable = useRef(true);
@@ -75,6 +83,7 @@ export function usePoints(file: File | null, confidence: number) {
   function resetClaim() {
     setClaimed(false);
     setCelebrating(false);
+    setReward(emptyOutcome);
   }
 
   async function awardPoints() {
@@ -108,8 +117,11 @@ export function usePoints(file: File | null, confidence: number) {
         pointsRef.current = current;
         return;
       }
+      // Misi harian, streak, dan badge dihitung di useGame; hasilnya bonus poin.
+      const outcome = kind && onClaimed ? onClaimed(kind) : emptyOutcome;
+      setReward(outcome);
       const next = {
-        total: current.total + 10,
+        total: current.total + 10 + outcome.bonus,
         day: localDay(),
         claims: [...current.claims, id],
       };
@@ -142,6 +154,7 @@ export function usePoints(file: File | null, confidence: number) {
     setCelebrating,
     claiming,
     claimed,
+    reward,
     awardPoints,
     resetClaim,
     remaining,

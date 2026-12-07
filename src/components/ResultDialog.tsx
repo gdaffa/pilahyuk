@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { type ClaimOutcome } from "../domain/game";
 import { categories } from "../domain/pilahYuk";
 import { usePilahYukContext } from "../context/PilahYukContext";
 import { buttonClass, Icon, PIPI } from "./PilahYukUi";
@@ -14,6 +15,7 @@ export function ResultDialog() {
     storageWarning,
     celebrating,
     setCelebrating,
+    reward,
     claiming,
     claimed,
     awardPoints,
@@ -111,6 +113,7 @@ export function ResultDialog() {
         {celebrating ? (
           <Celebration
             points={points.total}
+            reward={reward}
             levelName={level.name}
             remaining={remaining}
             storageWarning={storageWarning}
@@ -141,12 +144,14 @@ export function ResultDialog() {
 
 function Celebration({
   points,
+  reward,
   levelName,
   remaining,
   storageWarning,
   onContinue,
 }: {
   points: number;
+  reward: ClaimOutcome;
   levelName: string;
   remaining: number;
   storageWarning: string;
@@ -161,8 +166,20 @@ function Celebration({
         <PIPI small pose="berhasil" />
       </div>
       <h2 id="result-title" className="font-serif text-5xl font-semibold">
-        +10 poin
+        +{10 + reward.bonus} poin
       </h2>
+      {(reward.completed.length > 0 || reward.newBadges.length > 0) && (
+        <ul className="mt-3 space-y-1 text-sm font-bold text-[#4b5320]">
+          {reward.completed.map((mission) => (
+            <li key={mission.id}>
+              Misi selesai: {mission.title} (+{mission.reward})
+            </li>
+          ))}
+          {reward.newBadges.map((badge) => (
+            <li key={badge.id}>Badge baru: {badge.title}</li>
+          ))}
+        </ul>
+      )}
       <p className="mt-4 text-sm leading-6">
         “Yuhuu! Kamu keren!” PIPI bersorak.
         <br />

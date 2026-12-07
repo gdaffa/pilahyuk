@@ -1,6 +1,7 @@
 import { PilahYukProvider } from "./context/PilahYukContext";
 import { classifyImage } from "./domain/pilahYuk";
 import { ClassifierSection } from "./components/ClassifierSection";
+import { GameSection } from "./components/GameSection";
 import {
   FactsSection,
   FaqSection,
@@ -24,6 +25,7 @@ export default function App() {
           <HeroSection />
           <HowItWorksSection />
           <ClassifierSection />
+          <GameSection />
           <WasteTypesSection />
           <FactsSection />
           <TipsSection />

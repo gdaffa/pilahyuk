@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   applyClaim,
   readGame,
+  resetDailyGame,
   writeGame,
   type ClaimOutcome,
   type GameRecord,
@@ -11,10 +12,13 @@ import { type WasteKind } from "../domain/pilahYuk";
 export function useGame() {
   const [game, setGame] = useState<GameRecord>(() => readGame());
   const gameRef = useRef(game);
+  const hasUnsavedGame = useRef(false);
 
   useEffect(() => {
     function sync() {
-      const next = readGame();
+      const next = hasUnsavedGame.current
+        ? resetDailyGame(gameRef.current)
+        : readGame();
       gameRef.current = next;
       setGame(next);
     }
@@ -31,8 +35,9 @@ export function useGame() {
 
   /** Dipanggil saat poin berhasil diberikan. Mengembalikan bonus dan hadiah. */
   function recordClaim(kind: WasteKind): ClaimOutcome {
-    const { record, outcome } = applyClaim(gameRef.current, kind);
-    writeGame(record);
+    const current = hasUnsavedGame.current ? gameRef.current : readGame();
+    const { record, outcome } = applyClaim(current, kind);
+    hasUnsavedGame.current = !writeGame(record);
     gameRef.current = record;
     setGame(record);
     return outcome;

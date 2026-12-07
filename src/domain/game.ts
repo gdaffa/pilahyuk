@@ -154,6 +154,14 @@ export function emptyGame(day = localDay()): GameRecord {
   };
 }
 
+export function resetDailyGame(
+  record: GameRecord,
+  today = localDay(),
+): GameRecord {
+  if (record.day === today) return record;
+  return { ...record, day: today, counts: zeroCounts(), done: [] };
+}
+
 function previousDay(day: string) {
   const date = new Date(`${day}T00:00:00`);
   date.setDate(date.getDate() - 1);
@@ -209,11 +217,12 @@ export function readGame(today = localDay()): GameRecord {
   }
 }
 
-export function writeGame(record: GameRecord) {
+export function writeGame(record: GameRecord): boolean {
   try {
     localStorage.setItem(GAME_KEY, JSON.stringify(record));
+    return true;
   } catch {
-    // Prototype: kegagalan menyimpan diabaikan, game tetap jalan di sesi ini.
+    return false;
   }
 }
 
@@ -239,16 +248,7 @@ export function applyClaim(
   kind: WasteKind,
   today = localDay(),
 ): { record: GameRecord; outcome: ClaimOutcome } {
-  const base: GameRecord =
-    record.day === today
-      ? record
-      : {
-          ...emptyGame(today),
-          totals: record.totals,
-          streak: record.streak,
-          lastDay: record.lastDay,
-          badges: record.badges,
-        };
+  const base = resetDailyGame(record, today);
 
   let streak = base.streak;
   if (base.lastDay !== today)

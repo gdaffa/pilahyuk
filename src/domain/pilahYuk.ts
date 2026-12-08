@@ -17,8 +17,7 @@ export type WasteCategory = {
 
 export type PointRecord = { total: number; day: string; claims: string[] };
 
-const MODEL_URL =
-  "https://cdn.jsdelivr.net/gh/vanvvvv2555/Web-PilahYuk@main/model.json";
+const MODEL_URL = import.meta.env.VITE_MODEL_URL;
 const MODEL_LABELS = ["anorganik", "b3", "organik"] as const;
 export const POINTS_KEY = "pilahyuk.points.v1";
 let modelPromise: Promise<tf.LayersModel> | null = null;

@@ -20,7 +20,7 @@ export type PointRecord = { total: number; day: string; claims: string[] };
 const MODEL_URL = import.meta.env.VITE_MODEL_URL;
 const MODEL_LABELS = ["anorganik", "b3", "organik"] as const;
 export const POINTS_KEY = "pilahyuk.points.v1";
-let modelPromise: Promise<tf.LayersModel> | null = null;
+let modelPromise: Promise<tf.GraphModel> | null = null;
 
 export const categories: WasteCategory[] = [
   {
@@ -116,7 +116,7 @@ export function loadModel() {
   if (!modelPromise) {
     modelPromise = tf
       .ready()
-      .then(() => tf.loadLayersModel(MODEL_URL))
+      .then(() => tf.loadGraphModel(MODEL_URL))
       .catch((error) => {
         modelPromise = null;
         throw error;
@@ -128,40 +128,43 @@ export function loadModel() {
 export async function classifyImage(image: File): Promise<Scores> {
   const model = await loadModel();
   const url = URL.createObjectURL(image);
+
+  let predictionTensor: tf.Tensor<tf.Rank> | undefined;
+
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
-    return tf.tidy(() => {
+
+    predictionTensor = tf.tidy(() => {
       const pixels = tf.browser.fromPixels(img);
       const input = tf.image
         .resizeBilinear(pixels, [224, 224])
         .div(127.5)
         .sub(1)
         .expandDims(0);
-      const prediction = model.predict(input);
-      if (Array.isArray(prediction))
-        throw new Error(
-          "Keluaran model tidak sesuai: diperlukan satu tensor dengan tiga kelas.",
-        );
-      const output = prediction.dataSync();
-      if (
-        output.length !== MODEL_LABELS.length ||
-        Array.from(output).some(
-          (value) => !Number.isFinite(value) || value < 0 || value > 1,
-        )
-      ) {
-        throw new Error(
-          "Nilai prediksi model tidak valid. PIPI belum bisa memberikan hasil.",
-        );
-      }
-      return {
-        [MODEL_LABELS[0]]: output[0],
-        [MODEL_LABELS[1]]: output[1],
-        [MODEL_LABELS[2]]: output[2],
-      };
+
+      const pred = model.predict(input);
+
+      const predTensor = Array.isArray(pred)
+        ? pred[0]
+        : pred instanceof tf.Tensor
+          ? pred
+          : Object.values(pred)[0];
+
+      return predTensor.softmax();
     });
+
+    const prediction = await predictionTensor.data();
+    console.log(prediction);
+
+    return {
+      [MODEL_LABELS[0]]: prediction[0],
+      [MODEL_LABELS[1]]: prediction[1],
+      [MODEL_LABELS[2]]: prediction[2],
+    };
   } finally {
     URL.revokeObjectURL(url);
+    if (predictionTensor) tf.dispose(predictionTensor);
   }
 }

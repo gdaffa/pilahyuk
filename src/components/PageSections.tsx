@@ -127,7 +127,7 @@ export function SiteHeader() {
 export function HeroSection() {
   return (
     <section className="relative isolate bg-[#f3eedc]">
-      <div className="mx-auto grid max-w-6xl items-center gap-5 p-4 py-5 md:grid-cols-[1.15fr_1fr] md:pb-17 md:pt-16 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-5 p-4 py-5 md:grid-cols-[1.15fr_1fr] md:pb-17 md:pt-12 lg:px-8">
         <div className="relative z-10">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#899462]/40 bg-[#e5e8d1] px-3 py-1.5 text-xs font-extrabold tracking-[.08em]">
             <Icon name="leaf" className="!h-3.5 !w-3.5" />

@@ -132,7 +132,7 @@ export function PIPI({
     );
   return (
     <img
-      src={`/mascot/pipi-${pose}.png`}
+      src={`/mascot/pipi-${pose}.webp`}
       width={1024}
       height={1024}
       alt={description}

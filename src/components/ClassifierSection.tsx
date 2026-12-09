@@ -32,7 +32,7 @@ export function ClassifierSection() {
           subtitle="Yuk, tunjukkan sampahmu. PIPI siap bantu memilah!"
         />
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-[#cbd2ba] bg-[#fffdf7] md:grid-cols-[1.12fr_1fr]">
-          <div className="p-5 sm:p-8">
+          <div className="p-5 sm:p-8 overflow-hidden">
             <div
               onDragOver={(event) => {
                 event.preventDefault();
@@ -63,7 +63,7 @@ export function ClassifierSection() {
                   <Icon name="upload" className="h-7! w-7!" />
                 </div>
               )}
-              <p className="text-sm font-bold">
+              <p className="text-sm font-bold overflow-hidden text-ellipsis w-full">
                 {file ? file.name : "Tarik & lepas foto sampahmu di sini"}
               </p>
               <p className="mt-1 text-xs text-[#626651]">

@@ -7,5 +7,8 @@
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "openGraph": {
+    "image": "https://pilahpipi.netlify.app/main-image.webp"
   }
 }

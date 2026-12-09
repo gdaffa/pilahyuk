@@ -190,7 +190,7 @@ export function HeroSection() {
             name="sparkle"
             className="absolute right-9 top-35 !h-6 !w-6 text-[#a79756]"
           />
-          <div className="relative mt-10 w-full">
+          <div className="relative mt-10 w-full grid place-items-center">
             <PIPI />
           </div>
           <span className="absolute bottom-0 -rotate-5 font-serif text-xl italic text-[#69764b]">

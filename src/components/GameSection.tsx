@@ -68,7 +68,9 @@ export function GameSection() {
                       >
                         <div
                           className="h-full rounded-full bg-[#6b7a3a] transition-all"
-                          style={{ width: `${(value / mission.target) * 100}%` }}
+                          style={{
+                            width: `${(value / mission.target) * 100}%`,
+                          }}
                         />
                       </div>
                       <span className="text-xs tabular-nums">
@@ -87,7 +89,9 @@ export function GameSection() {
 
           <div className="space-y-5">
             <div className="rounded-2xl border border-[#cbd2ba] bg-[#fffdf7] p-5 sm:p-7">
-              <h3 className="font-serif text-xl font-semibold">Streak harian</h3>
+              <h3 className="font-serif text-xl font-semibold">
+                Streak harian
+              </h3>
               <p className="mt-2 flex items-baseline gap-2">
                 <span className="font-serif text-5xl font-semibold">
                   {streak}
@@ -102,7 +106,9 @@ export function GameSection() {
             </div>
 
             <div className="rounded-2xl border border-[#cbd2ba] bg-[#fffdf7] p-5 sm:p-7">
-              <h3 className="font-serif text-xl font-semibold">Papan peringkat</h3>
+              <h3 className="font-serif text-xl font-semibold">
+                Papan peringkat
+              </h3>
               <ol className="mt-3 space-y-2 text-sm">
                 {board.map((row, index) => (
                   <li
@@ -136,12 +142,17 @@ export function GameSection() {
                   className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${owned ? "border-[#8a9770] bg-[#e5ead7]" : "border-[#dce1cf] bg-white opacity-60"}`}
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
-                    <Icon name={owned ? badge.icon : "bin"} className="!h-5 !w-5" />
+                    <Icon
+                      name={owned ? badge.icon : "bin"}
+                      className="!h-5 !w-5"
+                    />
                   </span>
                   <span>
                     <strong className="block">{badge.title}</strong>
                     <span className="text-xs leading-5 text-[#626651]">
-                      {owned ? badge.description : `Terkunci: ${badge.description}`}
+                      {owned
+                        ? badge.description
+                        : `Terkunci: ${badge.description}`}
                     </span>
                   </span>
                 </li>

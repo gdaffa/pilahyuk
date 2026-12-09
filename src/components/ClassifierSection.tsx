@@ -32,7 +32,7 @@ export function ClassifierSection() {
           subtitle="Yuk, tunjukkan sampahmu. PIPI siap bantu memilah!"
         />
         <div className="mt-8 grid overflow-hidden rounded-2xl border border-[#cbd2ba] bg-[#fffdf7] md:grid-cols-[1.12fr_1fr]">
-          <div className="p-5 sm:p-8">
+          <div className="p-5 sm:p-8 overflow-hidden">
             <div
               onDragOver={(event) => {
                 event.preventDefault();
@@ -60,10 +60,10 @@ export function ClassifierSection() {
                 />
               ) : (
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#e5ead7]">
-                  <Icon name="upload" className="!h-7 !w-7" />
+                  <Icon name="upload" className="h-7! w-7!" />
                 </div>
               )}
-              <p className="text-sm font-bold">
+              <p className="text-sm font-bold overflow-hidden text-ellipsis w-full">
                 {file ? file.name : "Tarik & lepas foto sampahmu di sini"}
               </p>
               <p className="mt-1 text-xs text-[#626651]">
@@ -76,7 +76,7 @@ export function ClassifierSection() {
                 className={`${buttonClass} mt-4 border border-[#8a9770] bg-white`}
                 onClick={() => inputRef.current?.click()}
               >
-                <Icon name="upload" className="!h-4 !w-4" />
+                <Icon name="upload" className="h-4! w-4!" />
                 Upload Gambar
               </button>
               <p className="mt-3 text-xs text-[#626651]">
@@ -105,7 +105,7 @@ export function ClassifierSection() {
               className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 text-sm font-bold underline underline-offset-4 focus-visible:ring-2"
               onClick={() => cameraRef.current?.click()}
             >
-              <Icon name="camera" className="!h-4 !w-4" />
+              <Icon name="camera" className="h-4! w-4!" />
               Atau, buka kamera
             </button>
             <div
@@ -114,7 +114,7 @@ export function ClassifierSection() {
             >
               <Icon
                 name={modelState === "ready" ? "check" : "sparkle"}
-                className="!h-4 !w-4"
+                className="h-4! w-4!"
               />
               {modelState === "error" ? (
                 <div>
@@ -146,9 +146,9 @@ export function ClassifierSection() {
               onClick={classify}
               className={`${buttonClass} w-full bg-[#4b5320] text-white`}
             >
-              <Icon name="sparkle" className="!h-5 !w-5" />
+              <Icon name="sparkle" className="h-5! w-5!" />
               {state === "loading" ? "PIPI lagi mikir..." : "Klasifikasikan"}
-              <Icon name="arrow" className="!h-4 !w-4" />
+              <Icon name="arrow" className="h-4! w-4!" />
             </button>
             <p className="mt-3 text-center text-xs leading-5 text-[#626651]">
               Analisis langsung di browser. Foto tidak dikirim ke server.
@@ -204,7 +204,7 @@ export function ClassifierSection() {
                 Lihat Hasil
               </button>
             ) : (
-              <p className="max-w-[230px] text-sm leading-6 text-[#626651]">
+              <p className="max-w-57.5 text-sm leading-6 text-[#626651]">
                 {state === "loading"
                   ? "Sebentar ya, PIPI sedang menganalisis fotomu. Jangan ke mana-mana!"
                   : "Sampahmu punya tempat yang tepat. Mari kita cari tahu bersama!"}

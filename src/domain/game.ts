@@ -179,7 +179,8 @@ function isCounts(value: unknown): value is Counts {
   if (!value || typeof value !== "object") return false;
   const counts = value as Record<string, unknown>;
   return kinds.every(
-    (kind) => Number.isSafeInteger(counts[kind]) && (counts[kind] as number) >= 0,
+    (kind) =>
+      Number.isSafeInteger(counts[kind]) && (counts[kind] as number) >= 0,
   );
 }
 
@@ -228,7 +229,8 @@ export function writeGame(record: GameRecord): boolean {
 
 function earnedBadgeIds(record: GameRecord) {
   const ids: string[] = [];
-  const total = record.totals.organik + record.totals.anorganik + record.totals.b3;
+  const total =
+    record.totals.organik + record.totals.anorganik + record.totals.b3;
   if (total >= 1) ids.push("pertama");
   if (record.streak >= 3) ids.push("streak3");
   if (record.totals.organik >= 5) ids.push("organik5");

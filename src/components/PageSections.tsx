@@ -71,7 +71,10 @@ export function SiteHeader() {
       )}
       <div className="border-t border-[#4b5320]/10 bg-[#edf0e3] px-4 py-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 lg:px-8">
-          <div aria-live="polite" className="flex items-center gap-2 text-xs md:text-sm">
+          <div
+            aria-live="polite"
+            className="flex items-center gap-2 text-xs md:text-sm"
+          >
             <Icon name="leaf" className="!h-5 !w-5" />
             <strong>{points.total.toLocaleString("id-ID")} poin</strong>
             <span>· {level.name}</span>
@@ -124,7 +127,7 @@ export function SiteHeader() {
 export function HeroSection() {
   return (
     <section className="relative isolate bg-[#f3eedc]">
-      <div className="mx-auto grid max-w-6xl items-center gap-5 p-4 py-5 md:grid-cols-[1.15fr_1fr] md:pb-17 md:pt-16 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-5 p-4 py-5 md:grid-cols-[1.15fr_1fr] md:pb-17 md:pt-12 lg:px-8">
         <div className="relative z-10">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#899462]/40 bg-[#e5e8d1] px-3 py-1.5 text-xs font-extrabold tracking-[.08em]">
             <Icon name="leaf" className="!h-3.5 !w-3.5" />
@@ -187,7 +190,7 @@ export function HeroSection() {
             name="sparkle"
             className="absolute right-9 top-35 !h-6 !w-6 text-[#a79756]"
           />
-          <div className="relative mt-10 w-full">
+          <div className="relative mt-10 w-full grid place-items-center">
             <PIPI />
           </div>
           <span className="absolute bottom-0 -rotate-5 font-serif text-xl italic text-[#69764b]">
